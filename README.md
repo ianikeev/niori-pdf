@@ -1,7 +1,7 @@
 # niori-pdf
 
 **Generate PDF files entirely in Emacs Lisp — no LaTeX, no Ghostscript, no
-external processes.**
+external processes required.**
 
 `niori-pdf` is an Emacs Lisp port of the core of
 [cl-pdf](https://github.com/mbattyani/cl-pdf) (Marc Battyani's Common Lisp
@@ -10,6 +10,8 @@ engine [cl-typesetting](https://github.com/mbattyani/cl-typesetting).  It
 was written so that [niori.el](…) — and any other standalone Emacs-based
 application — can export data reports as PDF files without an external
 toolchain.
+
+**Project website:** [niori-pdf](https://twoladsandacat.com/software/niori-pdf) · [Other software](https://twoladsandacat.com/software/)
 
 Everything happens inside Emacs: the PDF object model, the file writer
 with classic xref tables, stream compression, font metrics, TrueType
