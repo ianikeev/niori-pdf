@@ -48,7 +48,7 @@ Until it is on MELPA, install from a checkout:
 (require 'niori-pdf)
 ```
 
-MELPA recipe (once the repository is public — adjust the owner):
+MELPA recipe:
 
 ```elisp
 (niori-pdf :fetcher github :repo "ianikeev/niori-pdf")

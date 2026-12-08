@@ -98,7 +98,7 @@ clean:
 # Release tarball: compiled info included, .elc excluded (MELPA rebuilds).
 dist: clean all
 	mkdir -p $(DIST)
-	cp -r $(ELS) docs examples test tools LICENSE README.md Makefile niori-pdf.info $(DIST)/
+	cp -r $(ELS) docs examples test tools LICENSE LICENSES THIRD-PARTY-NOTICES README.md Makefile niori-pdf.info $(DIST)/
 	tar czf $(DIST).tar.gz $(DIST)
 	rm -rf $(DIST)
 	@echo "$(DIST).tar.gz ready"
