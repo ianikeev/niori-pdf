@@ -2,7 +2,7 @@ EMACS   ?= emacs
 MAKEINFO ?= makeinfo
 ELS     := $(wildcard *.el)
 ELC     := $(ELS:.el=.elc)
-VERSION := 0.1.0
+VERSION := 0.1.1
 DIST    := niori-pdf-$(VERSION)
 
 .PHONY: all compile info test check clean dist examples

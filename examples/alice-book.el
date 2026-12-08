@@ -648,7 +648,7 @@ measure."
               :author "Lewis Carroll"
               :subject "A niori-pdf typesetting showcase"
               :keywords "PDF, Emacs Lisp, niori-pdf, Lewis Carroll"
-              :creator "niori-pdf.el 0.1.0")
+              :creator "niori-pdf.el 0.1.1")
     (alice--front-matter)
     (let ((count 0))
       (dolist (ch alice--book)

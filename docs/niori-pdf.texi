@@ -1,7 +1,7 @@
 \input texinfo
 @c -*- texinfo -*-
 @setfilename niori-pdf.info
-@set VERSION 0.1.0
+@set VERSION 0.1.1
 @settitle niori-pdf: PDF generation in pure Emacs Lisp
 @documentencoding UTF-8
 @setchapternewpage off
@@ -23,7 +23,7 @@ THIRD-PARTY-NOTICES.
 @titlepage
 @title niori-pdf
 @subtitle Generate PDF files in pure Emacs Lisp
-@subtitle Version 0.1.0
+@subtitle Version 0.1.1
 @author Igor Anikeev
 @page
 @vskip 0pt plus 1filll

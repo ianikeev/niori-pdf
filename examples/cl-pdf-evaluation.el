@@ -124,7 +124,7 @@ implements the practical subset (paragraphs, tables, blocks) instead")
    ;; ------------------------------------------------ 3. what was ported
    (list :heading 1 "3.  What the port covers")
    (list :para-just
-         "niori-pdf 0.1.0 ports the cl-pdf core (object model, writer,
+         "niori-pdf 0.1.1 ports the cl-pdf core (object model, writer,
 xref, compression, base-14 fonts with AFM metrics, WinAnsi encoding,
 content operators, links) and the load-bearing parts of
 cl-typesetting (justified paragraphs, headings with keep-with-next,
@@ -192,7 +192,7 @@ and are exercised by the very layout of this document.")
 
    (list :rule)
    (list :footnote
-         "This report was generated inside GNU Emacs with niori-pdf 0.1.0
+         "This report was generated inside GNU Emacs with niori-pdf 0.1.1
 (port of cl-pdf); no external program was invoked.")))
 
 (defun clpdf-eval--render (spec)

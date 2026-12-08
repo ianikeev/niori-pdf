@@ -933,7 +933,7 @@ in ten languages."))
         :align 'justified :space-after 8)
        (niori-pdf-flow-rule :space-before 10 :space-after 6)
        (niori-pdf-flow-paragraph
-        "Generated with niori-pdf 0.1.0 (port of cl-pdf) inside GNU Emacs."
+        "Generated with niori-pdf 0.1.1 (port of cl-pdf) inside GNU Emacs."
         :size 8 :color '(0.5 0.5 0.55) :align 'center)))))
 
 (let ((doc (sample-report)))
