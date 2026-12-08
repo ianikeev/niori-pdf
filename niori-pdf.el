@@ -3,6 +3,7 @@
 ;; Copyright (C) 2026 Igor Anikeev
 
 ;; Author: Igor Anikeev
+;; Assisted-by: Z.ai:GLM-5.3-Flash
 ;; Maintainer: Igor Anikeev
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "27.1"))
