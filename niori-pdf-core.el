@@ -43,7 +43,7 @@
 
 (require 'cl-lib)
 
-(defconst niori-pdf-version "0.1.1"
+(defconst niori-pdf-version "0.1.2"
   "Current version of niori-pdf (keep in sync with the package header).")
 
 ;;;; Customization
