@@ -61,7 +61,7 @@ The `Makefile` byte-compiles the library and builds both Info manuals:
 ```sh
 make            # compile + both Info manuals
 make test       # ERT test suite
-make dist       # niori-pdf-0.1.1.tar.gz
+make dist       # niori-pdf-0.1.2.tar.gz
 ```
 
 ## Quick start — primitives

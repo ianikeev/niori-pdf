@@ -1,5 +1,6 @@
 *.elc
 *.info
+*.tar.gz
 *~
 .cask/
 dist/
