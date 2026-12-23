@@ -15,7 +15,12 @@ Before publishing:
    - `LICENSE`
    - `THIRD-PARTY-NOTICES`
    - `LICENSES/`
-   - All required source and documentation files.
+   - Both Texinfo manuals (`docs/niori-pdf.texi` and
+     `docs/niori-pdf-user-guide.texi`).
+   - The User Guide illustration assets in
+     `docs/niori-pdf-user-guide-images/`.
+   - Both generated Info manuals (`niori-pdf.info` and
+     `niori-pdf-user-guide.info`).
 5. Review third-party copyright and licensing attribution.
 6. Update README and release notes.
 
@@ -50,7 +55,7 @@ This produces:
 niori-pdf-0.1.0.tar.gz
 ```
 
-The Makefile cleans generated files, recompiles the library and builds the Info manual before packaging.
+The Makefile cleans generated files, recompiles the library and builds both Info manuals before packaging.
 
 Inspect the archive:
 

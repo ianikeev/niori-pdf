@@ -63,9 +63,18 @@ examples/alice-in-wonderland-pdfa.pdf: examples/alice-book.el examples/alice.txt
 	$(EMACS) --batch -L . -L examples -l $< -- --pdfa
 	cp /tmp/niori-test/$(notdir $@) $@
 
-info: niori-pdf.info
+# Both manuals are built from their independent Texinfo sources.  The
+# User Guide has its own image assets under docs/niori-pdf-user-guide-images/.
+info: niori-pdf.info niori-pdf-user-guide.info
 
-niori-pdf.info: docs/niori-pdf.texi
+niori-pdf.info: docs/niori-pdf.texi docs/build-info.el
+	if command -v makeinfo >/dev/null 2>&1; then \
+	  $(MAKEINFO) -o $@ $<; \
+	else \
+	  $(EMACS) --batch -l docs/build-info.el $< $@; \
+	fi
+
+niori-pdf-user-guide.info: docs/niori-pdf-user-guide.texi docs/build-info.el
 	if command -v makeinfo >/dev/null 2>&1; then \
 	  $(MAKEINFO) -o $@ $<; \
 	else \
@@ -92,13 +101,13 @@ patterns-regen:
 check: compile test patterns
 
 clean:
-	rm -f $(ELC) niori-pdf.info docs/niori-pdf.pdf
+	rm -f $(ELC) niori-pdf.info niori-pdf-user-guide.info docs/niori-pdf.pdf docs/niori-pdf-user-guide.pdf
 	rm -rf $(DIST) $(DIST).tar.gz
 
 # Release tarball: compiled info included, .elc excluded (MELPA rebuilds).
 dist: clean all
 	mkdir -p $(DIST)
-	cp -r $(ELS) docs examples test tools LICENSE LICENSES THIRD-PARTY-NOTICES README.md Makefile niori-pdf.info $(DIST)/
+	cp -r $(ELS) docs examples test tools LICENSE LICENSES THIRD-PARTY-NOTICES README.md Makefile niori-pdf.info niori-pdf-user-guide.info $(DIST)/
 	tar czf $(DIST).tar.gz $(DIST)
 	rm -rf $(DIST)
 	@echo "$(DIST).tar.gz ready"
