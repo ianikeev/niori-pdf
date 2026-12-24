@@ -5,3 +5,7 @@
 .cask/
 dist/
 tools/__pycache__/
+# Release distribution artifacts
+/niori-pdf-*.tar.gz
+/SHA256SUMS
+/SHA256SUMS.asc

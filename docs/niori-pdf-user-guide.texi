@@ -1,8 +1,8 @@
 \input texinfo
 @c -*- texinfo -*-
 @setfilename niori-pdf-user-guide.info
-@set VERSION 0.1.3
-@set RELEASE-DATE 2026-12-23
+@set VERSION 0.1.4
+@set RELEASE-DATE 2026-12-24
 @settitle niori-pdf User Guide
 @documentencoding UTF-8
 @setchapternewpage off
@@ -999,7 +999,7 @@ only the glyphs your document actually uses travel into the PDF.
 @item @code{"Helvetica"} ... @code{"ZapfDingbats"} @tab The base 14 with Adobe metrics; WinAnsi text; no file needed.
 @item @code{"path/font.ttf"} @tab TrueType, embedded as Type0/CIDFontType2 with glyph subsetting and a ToUnicode map.
 @item @code{"path/font.otf"} @tab OpenType/CFF, embedded as CIDFontType0 with charstring-level subsetting.
-@item @code{(:file "book.ttc" :index 1)} @tab One member of a TrueType collection.  TrueType-outline members embed cleanly; CFF-outline members measure but are written unembedded --- a known 0.1.3 gap (see the callout below).
+@item @code{(:file "book.ttc" :index 1)} @tab One member of a TrueType collection.  TrueType-outline members embed cleanly; CFF-outline members measure but are written unembedded --- a known 0.1.4 gap (see the callout below).
 @item @code{"path/font.pfb"} / @code{.pfa} @tab Type 1, embedded whole; widths recovered from the font itself.
 @end multitable
 
@@ -1007,7 +1007,7 @@ only the glyphs your document actually uses travel into the PDF.
 
 A @file{.ttc} whose members use CFF outlines --- the Noto Sans CJK
 family bundles the JP, KR, SC and TC variants of one typeface in a
-single file --- parses and measures correctly, but 0.1.3 writes such
+single file --- parses and measures correctly, but 0.1.4 writes such
 members unembedded, so viewers substitute them.  Until the CID-keyed
 CFF fix lands (phase 3 of the developer guide's bug list), use the
 per-region single-file fonts --- @code{NotoSansSC}, @code{NotoSansTC},
@@ -1048,9 +1048,9 @@ Indic and Southeast Asian scripts, Armenian, Georgian and Ethiopic.
 ;; Bengali, Thai, Lao, Khmer, Myanmar, Armenian, Ethiopic
 @end example
 
-@strong{What 0.1.3 does not do (yet)}
+@strong{What 0.1.4 does not do (yet)}
 
-Line-level script processing is not in 0.1.3: there is no BiDi
+Line-level script processing is not in 0.1.4: there is no BiDi
 reordering (Hebrew and Arabic strings draw in logical order, so they
 read left-to-right), no Arabic contextual joining (letters stay in
 isolated forms), and no GSUB/GPOS shaping (Indic matras and conjuncts,

@@ -5,7 +5,7 @@
 ;; Author: Igor Anikeev
 ;; Assisted-by: Z.ai:GLM-5.3-Flash
 ;; Maintainer: Igor Anikeev
-;; Version: 0.1.3
+;; Version: 0.1.4
 ;; Package-Requires: ((emacs "27.1"))
 ;; Keywords: pdf, files, data, report
 ;; URL: https://github.com/ianikeev/niori-pdf

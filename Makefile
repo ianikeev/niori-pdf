@@ -1,8 +1,11 @@
 EMACS   ?= emacs
 MAKEINFO ?= makeinfo
+GPG     ?= gpg
+SHA256SUM ?= sha256sum
+GPG_SIGNING_KEY ?=
 ELS     := $(wildcard *.el)
 ELC     := $(ELS:.el=.elc)
-VERSION := 0.1.3
+VERSION := 0.1.4
 DIST    := niori-pdf-$(VERSION)
 
 .PHONY: all compile info test check clean dist examples
@@ -102,7 +105,7 @@ check: compile test patterns
 
 clean:
 	rm -f $(ELC) niori-pdf.info niori-pdf-user-guide.info docs/niori-pdf.pdf docs/niori-pdf-user-guide.pdf
-	rm -rf $(DIST) $(DIST).tar.gz
+	rm -rf $(DIST) $(DIST).tar.gz SHA256SUMS SHA256SUMS.asc
 
 # Release tarball: compiled info included, .elc excluded (MELPA rebuilds).
 dist: clean all
@@ -110,4 +113,11 @@ dist: clean all
 	cp -r $(ELS) docs examples test tools LICENSE LICENSES THIRD-PARTY-NOTICES README.md Makefile niori-pdf.info niori-pdf-user-guide.info $(DIST)/
 	tar czf $(DIST).tar.gz $(DIST)
 	rm -rf $(DIST)
+	$(SHA256SUM) $(DIST).tar.gz > SHA256SUMS
+	@if [ -n "$(GPG_SIGNING_KEY)" ]; then \
+		$(GPG) --local-user "$(GPG_SIGNING_KEY)" --armor --detach-sign --output SHA256SUMS.asc SHA256SUMS; \
+	else \
+		$(GPG) --armor --detach-sign --output SHA256SUMS.asc SHA256SUMS; \
+	fi
 	@echo "$(DIST).tar.gz ready"
+	@echo "SHA256SUMS and SHA256SUMS.asc ready"
